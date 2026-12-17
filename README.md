@@ -1,310 +1,310 @@
-# Batch Portal (`batchportal`)
+# batchportal
 
-## Project Overview
+## 1. Project Overview
 
-**Batch Portal (`batchportal`)** is a full stack web application developed using **Spring Boot**, **MongoDB**, **HTML**, **CSS**, and **JavaScript**. It demonstrates end-to-end communication between the frontend UI, RESTful backend API, and NoSQL database for managing training institute batch records (batch name and fees).
+**batchportal** is a full-stack web application built with **Spring Boot**, **MongoDB**, **HTML**, **CSS**, and **JavaScript**. It solves the real-world problem of managing training batch records and fee structures from a unified web interface backed by a persistent REST API and NoSQL database.
 
----
-
-## Features
-
-- **Interactive Web Interface:** Responsive HTML/CSS/JavaScript frontend served directly at `http://localhost:8080/` using the Fetch API.
-- **Health Check Endpoint:** Verify live server status via `GET /Check`.
-- **Create Batch Record:** Add new batch entries (`name`, `fees`) to MongoDB via `POST /batches`.
-- **Retrieve All & Search by ID:** Fetch all stored batch documents (`GET /batches`) or look up a single batch by MongoDB `ObjectId` (`GET /batches/id/{myid}`).
-- **Update Batch Record:** Modify an existing batch's `name` and `fees` via `PUT /batches/id/{myid}`.
-- **Delete Batch Record:** Remove a batch document by `ObjectId` via `DELETE /batches/id/{myid}`.
-- **Layered Architecture:** Clean separation across Controller, Service, Repository, and Model layers.
-- **HTTP Status Handling:** Uses `ResponseEntity` for proper status codes (`200 OK`, `201 Created`, `204 No Content`, `400 Bad Request`, `404 Not Found`).
+The application demonstrates end-to-end communication across the frontend user interface, RESTful backend layers, and MongoDB document storage.
 
 ---
 
-## Technologies Used
+## 2. Features
 
-- **Frontend:** HTML5, CSS3, JavaScript (Fetch API)
-- **Backend Language:** Java 21
-- **Framework:** Spring Boot `4.2.0` (Spring WebMVC, Spring Data MongoDB)
-- **Database:** MongoDB
-- **Libraries / Utilities:** Lombok, Jackson (`ToStringSerializer`)
-- **Build Tool:** Maven (with Maven Wrapper `mvnw` / `mvnw.cmd`)
-- **API Testing Tool:** Postman, `curl`
-- **Version Control:** Git & GitHub
+- **Create Batch Records:** Add a new batch with name and fee details via `POST /batches`.
+- **Display All Batches:** Fetch and inspect all stored batch entries via `GET /batches`.
+- **Search Batch by ID:** Retrieve a specific batch using its MongoDB `ObjectId` via `GET /batches/id/{myid}`.
+- **Update Batch Details:** Modify an existing batch's name and fees via `PUT /batches/id/{myid}`.
+- **Delete Batch Records:** Remove an existing batch entry via `DELETE /batches/id/{myid}`.
+- **Health Check Endpoint:** Verify service availability via `GET /Check`.
+- **Layered Architecture:** Clean separation across Controller, Service, Repository, and Model layers with explicit `ResponseEntity` status handling.
 
 ---
 
-## System Architecture
+## 3. Technologies Used
 
-![System Architecture](Documentation/Architecture.png)
+- **Backend:** Java 21, Spring Boot 4.2.0, Spring WebMVC, Spring Data MongoDB, Lombok
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (Fetch API)
+- **Database:** MongoDB (`MarvellousFullStackXX` database, `BatchDetails` collection)
+- **Build & Dependency Management:** Apache Maven & Maven Wrapper (`mvnw` / `mvnw.cmd`)
+- **Testing & API Tooling:** JUnit 5 (`SpringBootTest`), Postman, `curl`
+
+---
+
+## 4. System Architecture
+
+![Application Architecture](Documentation/Architecture.png?raw=true)
 
 ```text
-User Interface
-        │
-        ▼
-HTML, CSS and JavaScript (Frontend/index.html, style.css, script.js)
-        │
-        ▼
-HTTP Request / REST API (Fetch API / Postman -> Port 8080)
-        │
-        ▼
+User Interface (Browser)
+        ↓
+HTML, CSS and JavaScript (Frontend/)
+        ↓
+HTTP Request / REST API (JSON)
+        ↓
 Spring Boot Controller (BatchEntryController, HealthCheck)
-        │
-        ▼
+        ↓
 Service Layer (BatchEntryService)
-        │
-        ▼
-Repository Layer (BatchEntryRepository extends MongoRepository)
-        │
-        ▼
-MongoDB Database (MarvellousFullStackXX -> Collection: BatchDetails)
+        ↓
+Repository Layer (BatchEntryRepository)
+        ↓
+MongoDB Database (MarvellousFullStackXX / BatchDetails)
 ```
+
+For detailed API contracts and schema specifications, see:
+- [Documentation/API-Documentation.md](Documentation/API-Documentation.md)
+- [Documentation/Database-Design.md](Documentation/Database-Design.md)
 
 ---
 
-## Project Structure
+## 5. Project Structure
 
 ```text
 batchportal/
 ├── Backend/
-│   ├── .mvn/wrapper/                        # Maven Wrapper configuration
 │   ├── src/
 │   │   ├── main/
 │   │   │   ├── java/com/marvellous/batchportal/
-│   │   │   │   ├── BatchPortalApplication.java          # Spring Boot main application class
+│   │   │   │   ├── BatchPortalApplication.java
+│   │   │   │   ├── controller/
+│   │   │   │   │   ├── BatchEntryController.java
+│   │   │   │   │   └── HealthCheck.java
 │   │   │   │   ├── model/
-│   │   │   │   │   └── BatchEntry.java                  # MongoDB document model (BatchDetails)
+│   │   │   │   │   └── BatchEntry.java
 │   │   │   │   ├── repository/
-│   │   │   │   │   └── BatchEntryRepository.java        # Spring Data MongoRepository interface
-│   │   │   │   ├── service/
-│   │   │   │   │   └── BatchEntryService.java           # Business logic & CRUD service layer
-│   │   │   │   └── controller/
-│   │   │   │       ├── BatchEntryController.java        # REST CRUD controller (/batches)
-│   │   │   │       └── HealthCheck.java                 # Server health endpoint (/Check)
+│   │   │   │   │   └── BatchEntryRepository.java
+│   │   │   │   └── service/
+│   │   │   │       └── BatchEntryService.java
 │   │   │   └── resources/
-│   │   │       └── application.properties               # Application name, static path & MongoDB URI
-│   │   └── test/
-│   │       └── java/com/marvellous/batchportal/
-│   │           └── BatchPortalApplicationTests.java     # Spring Boot context load test
-│   ├── mvnw / mvnw.cmd                      # Maven Wrapper scripts (Linux/macOS & Windows)
-│   └── pom.xml                              # Maven project configuration and dependencies
+│   │   │       └── application.properties
+│   │   └── test/java/com/marvellous/batchportal/
+│   │       └── BatchPortalApplicationTests.java
+│   ├── .mvn/wrapper/
+│   ├── .gitattributes
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   └── pom.xml
 ├── Frontend/
-│   ├── index.html                           # Portal web interface (CRUD & status view)
-│   ├── style.css                            # Responsive UI stylesheet
-│   └── script.js                            # Fetch API integration with backend REST endpoints
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
 ├── Documentation/
-│   ├── Architecture.png                     # System architecture flow diagram
-│   ├── API-Documentation.md                 # Complete REST API endpoint reference
-│   └── Database-Design.md                   # MongoDB collection and document schema
+│   ├── Architecture.png
+│   ├── API-Documentation.md
+│   └── Database-Design.md
 ├── Postman/
-│   └── Portal.postman_collection.json       # Importable Postman collection for all endpoints
+│   └── Portal.postman_collection.json
 ├── Screenshots/
-│   └── README.md                            # Checklist & naming guide for application screenshots
-├── .gitattributes                           # Line-ending rules for mvnw / mvnw.cmd
-├── .gitignore                               # Ignored build/IDE files (target/, .idea/, HELP.md)
-└── README.md                                # Project documentation
+│   ├── Add-Record.png
+│   ├── Delete-Record.png
+│   ├── Display-Records.png
+│   ├── Home-Page.png
+│   ├── README.md
+│   └── Update-Record.png
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Prerequisites
+## 6. Prerequisites
 
-- **Java Development Kit (JDK):** Version 21 or higher
-- **MongoDB Server:** Running locally on `mongodb://localhost:27017`
-- **Maven:** Included via Maven Wrapper (`./mvnw` or `mvnw.cmd`), or Maven 3.9+ installed globally
-- **API Client (Optional):** Postman or `curl` for testing endpoints
+- **Java Development Kit (JDK):** Version 21 or later
+- **Apache Maven:** 3.9+ (or use the included `Backend/mvnw` / `Backend/mvnw.cmd` wrapper)
+- **MongoDB:** Local MongoDB Server running on `localhost:27017`
+- **Web Browser:** Any modern browser (Brave, Firefox, Chrome, Edge)
+- **Postman (optional):** For importing and executing `Postman/Portal.postman_collection.json`
 
 ---
 
-## Installation
+## 7. Installation
 
-1. **Clone the repository:**
+1. **Clone and enter the project directory:**
    ```bash
    git clone https://github.com/Atharv-dev8/batchportal.git
    cd batchportal
    ```
-
-2. **Ensure MongoDB is running locally** on port `27017` (configured in `Backend/src/main/resources/application.properties`):
+2. **Start MongoDB locally** on default port `27017` (verify `Backend/src/main/resources/application.properties`):
    ```properties
    spring.application.name=batchportal
    spring.mongodb.uri = mongodb://localhost:27017/MarvellousFullStackXX
+   spring.web.resources.static-locations=file:../Frontend/,file:./Frontend/,classpath:/META-INF/resources/,classpath:/resources/,classpath:/static/,classpath:/public/
+   ```
+3. **Compile and install Maven dependencies:**
+   ```bash
+   cd Backend
+   ./mvnw clean compile
    ```
 
-3. **Compile and verify the backend project using Maven Wrapper:**
-   - On Linux / macOS:
-     ```bash
-     cd Backend
-     ./mvnw clean compile
-     ```
-   - On Windows:
-     ```cmd
-     cd Backend
-     mvnw.cmd clean compile
-     ```
+---
+
+## 8. Execution
+
+1. **Run the Spring Boot backend:**
+   ```bash
+   cd Backend
+   ./mvnw spring-boot:run
+   ```
+   (On Windows: `mvnw.cmd spring-boot:run`)
+2. **Access the application:**
+   - Open `http://localhost:8080` in your browser (Spring Boot serves the decoupled `Frontend/` assets automatically via `spring.web.resources.static-locations`).
+3. **Verify health endpoint:**
+   - Visit `http://localhost:8080/Check` -> returns `Marvellous Full Stack Portal is Live`.
 
 ---
 
-## Execution
+## 9. Sample Input and Output
 
-1. **Start the Spring Boot application from `Backend/`:**
-   - On Linux / macOS:
-     ```bash
-     cd Backend
-     ./mvnw spring-boot:run
-     ```
-   - On Windows:
-     ```cmd
-     cd Backend
-     mvnw.cmd spring-boot:run
-     ```
+### Add Batch (`POST /batches`)
 
-2. **Verify the application is running:**
-   - Open the web interface in your browser at `http://localhost:8080/` (served from `Frontend/`).
-   - Or check the health endpoint at `http://localhost:8080/Check`:
-     ```bash
-     curl http://localhost:8080/Check
-     ```
-     Expected output:
-     ```text
-     Marvellous Full Stack Portal is Live
-     ```
-
----
-
-## Sample Input and Output
-
-Full request/response documentation is available in [Documentation/API-Documentation.md](Documentation/API-Documentation.md) and [Documentation/Database-Design.md](Documentation/Database-Design.md).
-
-### 1. Create a Batch (`POST /batches`)
-**Request Body:**
+**Request JSON:**
 ```json
 {
-  "name": "PPA",
-  "fees": 21000
+  "name": "Java Full Stack",
+  "fees": 25000
 }
 ```
+
 **Response (`201 Created`):**
 ```json
 {
-  "id": "6761c5a0e4b01a2b3c4d5e6f",
-  "name": "PPA",
-  "fees": 21000
+  "id": "6b2458776492fad87c7a4ab7",
+  "name": "Java Full Stack",
+  "fees": 25000
 }
 ```
 
-### 2. Get All Batches (`GET /batches`)
+### Display All Batches (`GET /batches`)
+
 **Response (`200 OK`):**
 ```json
 [
   {
-    "id": "6761c5a0e4b01a2b3c4d5e6f",
-    "name": "PPA",
-    "fees": 21000
+    "id": "6b2458ae80a648bd98f821ee",
+    "name": "Java Full Stack",
+    "fees": 25000
+  },
+  {
+    "id": "6b2458af80a648bd98f821ef",
+    "name": "Python Automation",
+    "fees": 22000
   }
 ]
 ```
 
-### 3. Get Batch by ID (`GET /batches/id/{myid}`)
-**Request:** `GET http://localhost:8080/batches/id/6761c5a0e4b01a2b3c4d5e6f`  
-**Response (`200 OK`):** Returns matching `BatchEntry` JSON (`404 Not Found` if absent).
+### Update Batch (`PUT /batches/id/{myid}`)
 
-### 4. Update Batch by ID (`PUT /batches/id/{myid}`)
-**Request Body:**
+**Request JSON:**
 ```json
 {
-  "name": "Logic Building",
-  "fees": 24000
+  "name": "Java Full Stack Pro",
+  "fees": 28000
 }
 ```
-**Response (`200 OK`):** Returns updated `BatchEntry` JSON (`404 Not Found` if ID does not exist).
 
-### 5. Delete Batch by ID (`DELETE /batches/id/{myid}`)
-**Request:** `DELETE http://localhost:8080/batches/id/6761c5a0e4b01a2b3c4d5e6f`  
-**Response (`204 No Content`)**
+**Response (`200 OK`):**
+```json
+{
+  "id": "6b2458776492fad87c7a4ab7",
+  "name": "Java Full Stack Pro",
+  "fees": 28000
+}
+```
+
+### Delete Batch (`DELETE /batches/id/{myid}`)
+
+**Response:** `204 No Content`
 
 ---
 
-## Screenshots
+## 10. Screenshots
+
+Actual runtime screenshots of the running `batchportal` application (see [Screenshots/](Screenshots/README.md)):
 
 ### Home Page
-![Home Page](Screenshots/Home-Page.png)
+![Home Page](Screenshots/Home-Page.png?raw=true)
 
-### Add Record
-![Add Record](Screenshots/Add-Record.png)
+### Add Record (`POST /batches`)
+![Add Record](Screenshots/Add-Record.png?raw=true)
 
-### Display Records
-![Display Records](Screenshots/Display-Records.png)
+### Display Records (`GET /batches`)
+![Display Records](Screenshots/Display-Records.png?raw=true)
 
-### Update Record
-![Update Record](Screenshots/Update-Record.png)
+### Update Record (`PUT /batches/id/{myid}`)
+![Update Record](Screenshots/Update-Record.png?raw=true)
 
-### Delete Record
-![Delete Record](Screenshots/Delete-Record.png)
+### Delete Record (`DELETE /batches/id/{myid}`)
+![Delete Record](Screenshots/Delete-Record.png?raw=true)
 
 ---
 
-## Technical Concepts Implemented
+## 11. Technical Concepts Implemented
 
-- **Spring Boot & Auto-Configuration** (`@SpringBootApplication`)
-- **REST API Design & HTTP Methods** (`@RestController`, `@RequestMapping`, `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping`)
-- **CRUD Operations** (Create, Read, Update, Delete on batch records)
-- **Dependency Injection & Inversion of Control (IoC)** (`@Autowired`, `@Component`)
-- **Spring Data MongoDB** (`MongoRepository<BatchEntry, ObjectId>`, `@Document`)
-- **ResponseEntity & HTTP Status Codes** (`OK`, `CREATED`, `NO_CONTENT`, `BAD_REQUEST`, `NOT_FOUND`)
-- **JavaScript Fetch API** (Frontend-to-backend asynchronous HTTP calls in `Frontend/script.js`)
-- **JSON Serialization & Deserialization** (`@RequestBody`, `@PathVariable`, `ToStringSerializer`)
-- **Lombok Boilerplate Reduction** (`@Getter`, `@Setter`)
+- **Spring Boot** auto-configuration and embedded Tomcat web server
+- **REST API** design using `@RestController` and `@RequestMapping`
+- **HTTP Methods** (`GET`, `POST`, `PUT`, `DELETE`)
+- **CRUD Operations** persisted in MongoDB
+- **Dependency Injection** & **Inversion of Control** via `@Autowired` and `@Component`
+- **Spring Annotations** (`@SpringBootApplication`, `@RestController`, `@Component`, `@Document`, `@Getter`, `@Setter`)
+- **Spring Data MongoDB** (`MongoRepository<BatchEntry, ObjectId>`)
+- **ResponseEntity** for explicit HTTP status codes and payloads
+- **JSON** serialization (`ToStringSerializer` for MongoDB `ObjectId`)
+- **JavaScript Fetch API** (`async`/`await`)
 - **Exception Handling** (`try-catch` block on batch creation)
-- **Layered Architecture** (Controller → Service → Repository → Model → MongoDB)
-- **Maven Build Automation & Postman API Testing**
+- **Layered Architecture** (`Controller -> Service -> Repository -> Model`)
+- **Maven** build lifecycle and Maven Wrapper
+- **Postman** collection for endpoint verification
 
 ---
 
-## Testing
+## 12. Testing
 
-1. **Postman Collection:**
-   Import [`Postman/Portal.postman_collection.json`](Postman/Portal.postman_collection.json) into Postman, start the Spring Boot app and MongoDB, and run each request in sequence (update `{{batchId}}` with the created document's 24-character hex MongoDB `ObjectId`).
-2. **Compile & Test via Maven:**
-   ```bash
-   cd Backend
-   ./mvnw clean test-compile
-   ./mvnw test   # Requires MongoDB running for @SpringBootTest context load
-   ```
-
----
-
-## Challenges and Learnings
-
-- **Handling BSON `ObjectId` in REST Paths:** Learned how Spring converts 24-character hex strings in `@PathVariable ObjectId myid` and how MongoDB maps document `_id` fields to `org.bson.types.ObjectId`.
-- **Consistent HTTP Status Codes:** Practiced returning explicit `ResponseEntity` status codes (`201`, `200`, `204`, `400`, `404`) rather than raw objects.
-- **Layered Separation:** Structured the application into `controller`, `service`, `repository`, and `model` layers for maintainability.
+- **Backend Compile & Test:**
+  ```bash
+  cd Backend
+  ./mvnw clean test-compile
+  ./mvnw test   # Requires local MongoDB running for @SpringBootTest context load
+  ```
+- **API Testing with Postman:** Import [Postman/Portal.postman_collection.json](Postman/Portal.postman_collection.json) and run requests against `http://localhost:8080`.
+- **End-to-End Browser Testing:** Start MongoDB and Spring Boot, then open `http://localhost:8080` and exercise Add, Display, Search, Update, Delete, and Health Check in `Frontend/index.html`.
 
 ---
 
-## Limitations
+## 13. Challenges and Learnings
 
-- **No Authentication:** Endpoints are open without Spring Security or JWT protection.
-- **Basic Backend Validation:** While the frontend validates inputs, backend requests do not yet enforce Bean Validation (`@Valid`, `@NotBlank`, `@Positive`).
-- **Delete Behavior:** `DELETE /batches/id/{myid}` returns `204 No Content` directly without verifying beforehand whether the ID exists.
-
----
-
-## Future Enhancements
-
-- Add Bean Validation (`jakarta.validation`) and centralized exception handling (`@RestControllerAdvice`).
-- Add search, filtering, and pagination support on the backend API.
-- Integrate Spring Security / JWT authentication and Docker Compose support for Spring Boot + MongoDB.
+- **Decoupling Frontend and Backend Folders:** Separating `Frontend/` from `Backend/src/main/resources/static/` while serving directly from `http://localhost:8080` using `spring.web.resources.static-locations`.
+- **ObjectId JSON Serialization:** Default Jackson serialization expands MongoDB `ObjectId` into internal timestamp fields; applying `ToStringSerializer` outputs clean 24-character hex strings that users can copy directly into `Batch ID` inputs for Search, Update, and Delete.
 
 ---
 
-## Author
+## 14. Limitations
+
+- No user authentication or role-based access control is implemented.
+- `GET /batches` returns all documents at once without pagination or server-side filtering.
+- `DELETE /batches/id/{myid}` returns `204 No Content` without checking whether the document existed beforehand.
+- Requires a running local MongoDB server for persistence.
+
+---
+
+## 15. Future Enhancements
+
+- Add Spring Security with JWT authentication.
+- Add Bean Validation (`jakarta.validation`) and centralized `@RestControllerAdvice` exception handling.
+- Add pagination, sorting, and search-by-name endpoints.
+- Containerize the application and MongoDB with Docker / Docker Compose.
+
+---
+
+## 16. Author
 
 - **Name:** Atharv Mahadik
-- **GitHub:** [Atharv-dev8](https://github.com/Atharv-dev8)
+- **GitHub:** [https://github.com/Atharv-dev8](https://github.com/Atharv-dev8)
 - **LinkedIn:** [Add LinkedIn Profile URL]
 - **Email:** [atharvofficial917@gmail.com](mailto:atharvofficial917@gmail.com)
 
 ---
 
-## Acknowledgements
+## 17. Acknowledgements
 
-- Classroom guidance and project foundation from **Marvellous Infosystems** (Piyush Khairnar).
-- Official [Spring Boot](https://spring.io/projects/spring-boot) and [Spring Data MongoDB](https://spring.io/projects/spring-data-mongodb) documentation.
+- Classroom guidance and project foundation from **Marvellous Infosystems** (Piyush Khairnar)
+- Spring Boot & Spring Data MongoDB Reference Documentation
+- Postman API Platform Documentation

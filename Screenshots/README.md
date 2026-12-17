@@ -1,11 +1,9 @@
 # Application Screenshots
 
-Screenshots captured from the running **Batch Portal** application (`http://localhost:8080/`) connected to MongoDB:
+Runtime screenshots captured from the live `batchportal` application running with Spring Boot (`http://localhost:8080`) and MongoDB (`localhost:27017`):
 
-| Screenshot | Filename | Flow Captured |
-| :--- | :--- | :--- |
-| Home Page | [`Home-Page.png`](Home-Page.png) | Initial portal view on `http://localhost:8080/` showing live server status (`GET /Check`) |
-| Add Record | [`Add-Record.png`](Add-Record.png) | Creating a batch using the **Add New Batch** form (`POST /batches`) |
-| Display Records | [`Display-Records.png`](Display-Records.png) | Batch Records table displaying multiple stored entries (`GET /batches`) |
-| Update Record | [`Update-Record.png`](Update-Record.png) | Updating an existing batch record via **Edit** (`PUT /batches/id/{myid}`) |
-| Delete Record | [`Delete-Record.png`](Delete-Record.png) | Deleting a batch record via **Delete** (`DELETE /batches/id/{myid}`) |
+1. `Home-Page.png` — Initial portal UI (`http://localhost:8080`)
+2. `Add-Record.png` — Creating a new batch record (`POST /batches` returning `201`)
+3. `Display-Records.png` — Listing all stored batches (`GET /batches` returning `200`)
+4. `Update-Record.png` — Updating an existing batch by ID (`PUT /batches/id/{myid}` returning `200`)
+5. `Delete-Record.png` — Deleting a batch by ID (`DELETE /batches/id/{myid}` returning `204`)

@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "b8c4e190-7a21-4f88-9c32-1a2b3c4d5e6f",
-    "name": "Batch Portal REST API",
-    "description": "Postman collection for the batchportal Spring Boot + MongoDB REST API (HealthCheck and BatchEntryController).",
+    "name": "batchportal",
+    "description": "Postman collection for testing all REST endpoints of batchportal.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -13,7 +13,7 @@
     },
     {
       "key": "batchId",
-      "value": "6761c5a0e4b01a2b3c4d5e6f",
+      "value": "6b2458776492fad87c7a4ab7",
       "type": "string"
     }
   ],
@@ -32,66 +32,24 @@
             "Check"
           ]
         },
-        "description": "Verifies that the Batch Portal server is running."
+        "description": "Checks whether batchportal is running."
       },
       "response": []
     },
     {
-      "name": "Get All Batches",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/batches",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "batches"
-          ]
-        },
-        "description": "Retrieves all BatchEntry records from MongoDB collection BatchDetails."
-      },
-      "response": []
-    },
-    {
-      "name": "Get Batch By ID",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/batches/id/{{batchId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "batches",
-            "id",
-            "{{batchId}}"
-          ]
-        },
-        "description": "Retrieves a single BatchEntry by MongoDB ObjectId."
-      },
-      "response": []
-    },
-    {
-      "name": "Create Batch",
+      "name": "Add Batch",
       "request": {
         "method": "POST",
         "header": [
           {
             "key": "Content-Type",
-            "value": "application/json"
+            "value": "application/json",
+            "type": "text"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"PPA\",\n  \"fees\": 21000\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
+          "raw": "{\n  \"name\": \"Java Full Stack\",\n  \"fees\": 25000\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/batches",
@@ -102,28 +60,62 @@
             "batches"
           ]
         },
-        "description": "Creates a new BatchEntry document in MongoDB."
+        "description": "Creates a new batch entry in MongoDB."
       },
       "response": []
     },
     {
-      "name": "Update Batch By ID",
+      "name": "Display All Batches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/batches",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "batches"
+          ]
+        },
+        "description": "Retrieves all batch entries."
+      },
+      "response": []
+    },
+    {
+      "name": "Search Batch by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/batches/id/{{batchId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "batches",
+            "id",
+            "{{batchId}}"
+          ]
+        },
+        "description": "Retrieves a single batch entry by its MongoDB ObjectId."
+      },
+      "response": []
+    },
+    {
+      "name": "Update Batch by ID",
       "request": {
         "method": "PUT",
         "header": [
           {
             "key": "Content-Type",
-            "value": "application/json"
+            "value": "application/json",
+            "type": "text"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Logic Building\",\n  \"fees\": 24000\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
+          "raw": "{\n  \"name\": \"Java Full Stack Pro\",\n  \"fees\": 28000\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/batches/id/{{batchId}}",
@@ -136,12 +128,12 @@
             "{{batchId}}"
           ]
         },
-        "description": "Updates name and fees of an existing BatchEntry by MongoDB ObjectId."
+        "description": "Updates batch name and fees for an existing ObjectId."
       },
       "response": []
     },
     {
-      "name": "Delete Batch By ID",
+      "name": "Delete Batch by ID",
       "request": {
         "method": "DELETE",
         "header": [],
@@ -156,7 +148,7 @@
             "{{batchId}}"
           ]
         },
-        "description": "Deletes a BatchEntry record by MongoDB ObjectId."
+        "description": "Deletes an existing batch entry by its MongoDB ObjectId."
       },
       "response": []
     }
