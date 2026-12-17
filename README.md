@@ -224,15 +224,20 @@ Full request/response documentation is available in [Documentation/API-Documenta
 
 ## Screenshots
 
-Save actual screenshots captured from your running application / Postman in the [`Screenshots/`](Screenshots/README.md) directory:
+### Home Page
+![Home Page](Screenshots/Home-Page.png)
 
-| Feature | Expected File | Endpoint Tested |
-| :--- | :--- | :--- |
-| Home Page / Health Check | [Home-Page.png](Screenshots/Home-Page.png) | `GET /Check` |
-| Add Record | [Add-Record.png](Screenshots/Add-Record.png) | `POST /batches` |
-| Display Records | [Display-Records.png](Screenshots/Display-Records.png) | `GET /batches` |
-| Update Record | [Update-Record.png](Screenshots/Update-Record.png) | `PUT /batches/id/{myid}` |
-| Delete Record | [Delete-Record.png](Screenshots/Delete-Record.png) | `DELETE /batches/id/{myid}` |
+### Add Record
+![Add Record](Screenshots/Add-Record.png)
+
+### Display Records
+![Display Records](Screenshots/Display-Records.png)
+
+### Update Record
+![Update Record](Screenshots/Update-Record.png)
+
+### Delete Record
+![Delete Record](Screenshots/Delete-Record.png)
 
 ---
 
