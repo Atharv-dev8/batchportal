@@ -298,7 +298,7 @@ Actual runtime screenshots of the running `batchportal` application (see [Screen
 
 - **Name:** Atharv Mahadik
 - **GitHub:** [https://github.com/Atharv-dev8](https://github.com/Atharv-dev8)
-- **LinkedIn:** [Add LinkedIn Profile URL]
+- **LinkedIn:** [https://www.linkedin.com/in/atharv-mahadik-61879442a/](https://www.linkedin.com/in/atharv-mahadik-61879442a/)
 - **Email:** [atharvofficial917@gmail.com](mailto:atharvofficial917@gmail.com)
 
 ---
