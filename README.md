@@ -14,7 +14,7 @@
 - **Retrieve All & Search by ID:** Fetch all stored batch documents (`GET /batches`) or look up a single batch by MongoDB `ObjectId` (`GET /batches/id/{myid}`).
 - **Update Batch Record:** Modify an existing batch's `name` and `fees` via `PUT /batches/id/{myid}`.
 - **Delete Batch Record:** Remove a batch document by `ObjectId` via `DELETE /batches/id/{myid}`.
-- **Layered Architecture & CORS:** Clean separation across Controller, Service, Repository, and Model layers with `@CrossOrigin` support.
+- **Layered Architecture:** Clean separation across Controller, Service, Repository, and Model layers.
 - **HTTP Status Handling:** Uses `ResponseEntity` for proper status codes (`200 OK`, `201 Created`, `204 No Content`, `400 Bad Request`, `404 Not Found`).
 
 ---
@@ -251,7 +251,6 @@ Full request/response documentation is available in [Documentation/API-Documenta
 - **ResponseEntity & HTTP Status Codes** (`OK`, `CREATED`, `NO_CONTENT`, `BAD_REQUEST`, `NOT_FOUND`)
 - **JavaScript Fetch API** (Frontend-to-backend asynchronous HTTP calls in `Frontend/script.js`)
 - **JSON Serialization & Deserialization** (`@RequestBody`, `@PathVariable`, `ToStringSerializer`)
-- **CORS Support** (`@CrossOrigin`)
 - **Lombok Boilerplate Reduction** (`@Getter`, `@Setter`)
 - **Exception Handling** (`try-catch` block on batch creation)
 - **Layered Architecture** (Controller → Service → Repository → Model → MongoDB)
