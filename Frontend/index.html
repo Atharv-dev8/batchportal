@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch Portal — Spring Boot &amp; MongoDB</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header / Home Section -->
+    <header class="hero-header">
+      <div class="hero-text">
+        <span class="badge">batchportal &bull; Full Stack CRUD</span>
+        <h1>Batch Portal Management</h1>
+        <p>Manage training institute batches and fees using Spring Boot REST APIs and MongoDB.</p>
+      </div>
+      <div class="server-status-card">
+        <div class="status-indicator">
+          <span id="statusDot" class="dot dot-loading"></span>
+          <span id="serverStatusText">Checking backend...</span>
+        </div>
+        <button id="checkHealthBtn" class="btn btn-outline btn-sm" type="button">Check Server</button>
+      </div>
+    </header>
+
+    <!-- Summary Stats -->
+    <section class="stats-grid" aria-label="Portal Summary">
+      <div class="stat-card">
+        <span class="stat-label">Total Batches</span>
+        <strong id="totalBatchesCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Combined Fees</span>
+        <strong id="totalFeesSum" class="stat-value">&#8377;0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Backend Endpoint</span>
+        <strong id="apiBaseDisplay" class="stat-value stat-mono">localhost:8080</strong>
+      </div>
+    </section>
+
+    <!-- Alert Banner -->
+    <div id="alertBox" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <!-- Main Two-Column Content -->
+    <main class="content-grid">
+      <!-- Add / Update Batch Form -->
+      <section class="card form-card" aria-labelledby="formHeading">
+        <div class="card-header">
+          <h2 id="formHeading">Add New Batch</h2>
+          <span id="formModeBadge" class="mode-pill">POST /batches</span>
+        </div>
+
+        <form id="batchForm" novalidate>
+          <input type="hidden" id="editingBatchId" />
+
+          <div class="form-group">
+            <label for="batchName">Batch Name</label>
+            <input
+              type="text"
+              id="batchName"
+              name="name"
+              placeholder="e.g., PPA, Logic Building, Python"
+              required
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="batchFees">Batch Fees (&#8377;)</label>
+            <input
+              type="number"
+              id="batchFees"
+              name="fees"
+              placeholder="e.g., 21000"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn btn-primary">Add Batch</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Display / Search / Update / Delete Records -->
+      <section class="card table-card" aria-labelledby="recordsHeading">
+        <div class="card-header table-header-row">
+          <div>
+            <h2 id="recordsHeading">Batch Records</h2>
+            <p class="card-subtitle">Collection: <code>BatchDetails</code></p>
+          </div>
+          <div class="toolbar-actions">
+            <form id="searchByIdForm" class="search-form">
+              <input
+                type="text"
+                id="searchIdInput"
+                placeholder="Search by MongoDB ObjectId..."
+                aria-label="Search by Batch ID"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-outline btn-sm">Find ID</button>
+            </form>
+            <button id="refreshBtn" class="btn btn-outline btn-sm" type="button">Show All</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Batch ID</th>
+                <th>Batch Name</th>
+                <th>Fees</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="batchTableBody">
+              <tr>
+                <td colspan="5" class="empty-state">Loading batch records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Batch Portal (<code>batchportal</code>) &bull; Developed by Atharv Mahadik</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
