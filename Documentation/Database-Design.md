@@ -2,7 +2,7 @@
 
 ## Database Configuration
 
-Configured in `src/main/resources/application.properties`:
+Configured in `Backend/src/main/resources/application.properties`:
 
 ```properties
 spring.application.name=batchportal

@@ -64,41 +64,42 @@ MongoDB Database (MarvellousFullStackXX -> Collection: BatchDetails)
 
 ```text
 batchportal/
-├── Documentation/
-│   ├── Architecture.png                     # System architecture flow diagram
-│   ├── API-Documentation.md                 # Complete REST API endpoint reference
-│   └── Database-Design.md                   # MongoDB collection and document schema
+├── Backend/
+│   ├── .mvn/wrapper/                        # Maven Wrapper configuration
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/marvellous/batchportal/
+│   │   │   │   ├── BatchPortalApplication.java          # Spring Boot main application class
+│   │   │   │   ├── model/
+│   │   │   │   │   └── BatchEntry.java                  # MongoDB document model (BatchDetails)
+│   │   │   │   ├── repository/
+│   │   │   │   │   └── BatchEntryRepository.java        # Spring Data MongoRepository interface
+│   │   │   │   ├── service/
+│   │   │   │   │   └── BatchEntryService.java           # Business logic & CRUD service layer
+│   │   │   │   └── controller/
+│   │   │   │       ├── BatchEntryController.java        # REST CRUD controller (/batches)
+│   │   │   │       └── HealthCheck.java                 # Server health endpoint (/Check)
+│   │   │   └── resources/
+│   │   │       └── application.properties               # Application name, static path & MongoDB URI
+│   │   └── test/
+│   │       └── java/com/marvellous/batchportal/
+│   │           └── BatchPortalApplicationTests.java     # Spring Boot context load test
+│   ├── mvnw / mvnw.cmd                      # Maven Wrapper scripts (Linux/macOS & Windows)
+│   └── pom.xml                              # Maven project configuration and dependencies
 ├── Frontend/
 │   ├── index.html                           # Portal web interface (CRUD & status view)
 │   ├── style.css                            # Responsive UI stylesheet
 │   └── script.js                            # Fetch API integration with backend REST endpoints
+├── Documentation/
+│   ├── Architecture.png                     # System architecture flow diagram
+│   ├── API-Documentation.md                 # Complete REST API endpoint reference
+│   └── Database-Design.md                   # MongoDB collection and document schema
 ├── Postman/
 │   └── Portal.postman_collection.json       # Importable Postman collection for all endpoints
 ├── Screenshots/
 │   └── README.md                            # Checklist & naming guide for application screenshots
-├── src/
-│   ├── main/
-│   │   ├── java/com/marvellous/batchportal/
-│   │   │   ├── BatchPortalApplication.java          # Spring Boot main application class
-│   │   │   ├── model/
-│   │   │   │   └── BatchEntry.java                  # MongoDB document model (BatchDetails)
-│   │   │   ├── repository/
-│   │   │   │   └── BatchEntryRepository.java        # Spring Data MongoRepository interface
-│   │   │   ├── service/
-│   │   │   │   └── BatchEntryService.java           # Business logic & CRUD service layer
-│   │   │   └── controller/
-│   │   │       ├── BatchEntryController.java        # REST CRUD controller (/batches)
-│   │   │       └── HealthCheck.java                 # Server health endpoint (/Check)
-│   │   └── resources/
-│   │       └── application.properties               # Application name and MongoDB URI config
-│   └── test/
-│       └── java/com/marvellous/batchportal/
-│           └── BatchPortalApplicationTests.java     # Spring Boot context load test
-├── .mvn/wrapper/                            # Maven Wrapper configuration
 ├── .gitattributes                           # Line-ending rules for mvnw / mvnw.cmd
 ├── .gitignore                               # Ignored build/IDE files (target/, .idea/, HELP.md)
-├── mvnw / mvnw.cmd                          # Maven Wrapper scripts (Linux/macOS & Windows)
-├── pom.xml                                  # Maven project configuration and dependencies
 └── README.md                                # Project documentation
 ```
 
@@ -121,19 +122,21 @@ batchportal/
    cd batchportal
    ```
 
-2. **Ensure MongoDB is running locally** on port `27017` (configured in `src/main/resources/application.properties`):
+2. **Ensure MongoDB is running locally** on port `27017` (configured in `Backend/src/main/resources/application.properties`):
    ```properties
    spring.application.name=batchportal
    spring.mongodb.uri = mongodb://localhost:27017/MarvellousFullStackXX
    ```
 
-3. **Compile and verify the project using Maven Wrapper:**
+3. **Compile and verify the backend project using Maven Wrapper:**
    - On Linux / macOS:
      ```bash
+     cd Backend
      ./mvnw clean compile
      ```
    - On Windows:
      ```cmd
+     cd Backend
      mvnw.cmd clean compile
      ```
 
@@ -141,13 +144,15 @@ batchportal/
 
 ## Execution
 
-1. **Start the Spring Boot application:**
+1. **Start the Spring Boot application from `Backend/`:**
    - On Linux / macOS:
      ```bash
+     cd Backend
      ./mvnw spring-boot:run
      ```
    - On Windows:
      ```cmd
+     cd Backend
      mvnw.cmd spring-boot:run
      ```
 
@@ -255,6 +260,7 @@ Save actual screenshots captured from your running application / Postman in the 
    Import [`Postman/Portal.postman_collection.json`](Postman/Portal.postman_collection.json) into Postman, start the Spring Boot app and MongoDB, and run each request in sequence (update `{{batchId}}` with the created document's 24-character hex MongoDB `ObjectId`).
 2. **Compile & Test via Maven:**
    ```bash
+   cd Backend
    ./mvnw clean test-compile
    ./mvnw test   # Requires MongoDB running for @SpringBootTest context load
    ```
